@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bioneeti CBT Test | 90 NEET-UG Biology MCQs</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --ink: #17243a;
+      --muted: #5b6c82;
+      --card: #ffffff;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --line: #dbe4e0;
+      --ok-bg: #ecfdf5;
+      --ok-bd: #10b981;
+      --bad-bg: #fef2f2;
+      --bad-bd: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #17243a;
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.1rem; }
+    .brand span { color: #5eead4; }
+    .nav-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .back-link { color: #99f6e4; font-weight: 600; font-size: 0.92rem; }
+    .timer {
+      background: #0f766e;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .wrap { max-width: 900px; margin: 22px auto; padding: 0 16px 56px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(23, 36, 58, 0.04);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    .palette { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .q-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .q-dot.done { background: #0f766e; color: #fff; border-color: #0f766e; }
+
+    .q-title { font-size: 1.03rem; font-weight: 700; margin-bottom: 12px; }
+    .q-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: #ccfbf1;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .opt:hover { border-color: var(--accent); }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: #0f766e; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #17243a; }
+
+    .result { display: none; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .stat { border: 1px solid var(--line); border-radius: 12px; padding: 14px; text-align: center; }
+    .stat strong { display: block; font-size: 1.4rem; color: var(--accent-dark); }
+    .review-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .review-item.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .review-item.bad { background: var(--bad-bg); border-color: var(--bad-bd); }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Bio<span>neeti</span> CBT</div>
+    <div class="nav-right">
+      <a class="back-link" href="index.html">Back to Home</a>
+      <div class="timer" id="timer">90:00</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h1>NEET-UG Biology Full Mock (90 Questions)</h1>
+      <p class="muted">Botany (Q1–Q45) + Zoology (Q46–Q90) · Marking: +4 correct, -1 incorrect, 0 unattempted · Bioneeti</p>
+      <div class="meta-grid">
+        <input class="input" type="text" id="studentName" placeholder="Student Name (optional)" />
+        <input class="input" type="text" id="batchName" placeholder="Batch / Target (e.g., NEET-UG)" />
+      </div>
+      <div class="palette" id="palette"></div>
+    </section>
+
+    <section id="questionsContainer"></section>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="submitBtn" onclick="submitTest()">Submit Test</button>
+      <button class="btn btn-secondary" type="button" onclick="resetTest()">Reset Test</button>
+    </div>
+
+    <section class="card result" id="resultBox"></section>
+  </main>
+
+  <script>
+    const TOTAL_SECONDS = 90 * 60;
+
+    const qs = [
+      // Botany (1-45)
+      { sec: "Botany", q: "Which of the following is a colonial alga?", opts: ["Chlamydomonas", "Volvox", "Ulothrix", "Spirogyra"], ans: 1 },
+      { sec: "Botany", q: "Agar is commercially obtained from:", opts: ["Gelidium and Gracilaria", "Chlorella and Spirulina", "Sargassum and Laminaria", "Fucus and Dictyota"], ans: 0 },
+      { sec: "Botany", q: "In bryophytes, the dominant phase of the life cycle is:", opts: ["Sporophyte", "Gametophyte", "Protonema", "Archegonium"], ans: 1 },
+      { sec: "Botany", q: "Which pteridophyte is heterosporous?", opts: ["Psilotum", "Equisetum", "Selaginella", "Adiantum"], ans: 2 },
+      { sec: "Botany", q: "Gymnosperms lack:", opts: ["Xylem vessels", "Tracheids", "Naked seeds", "Archegonia"], ans: 0 },
+      { sec: "Botany", q: "Double fertilization is a characteristic feature of:", opts: ["Bryophytes", "Pteridophytes", "Gymnosperms", "Angiosperms"], ans: 3 },
+      { sec: "Botany", q: "Viroids differ from viruses in having:", opts: ["RNA without protein coat", "DNA with protein coat", "Double-stranded DNA", "Lipid envelope"], ans: 0 },
+      { sec: "Botany", q: "Mycoplasma are organisms that:", opts: ["Have a rigid cell wall", "Completely lack a cell wall", "Are obligate parasites on plants only", "Fix nitrogen in roots"], ans: 1 },
+      { sec: "Botany", q: "Which kingdom includes multicellular decomposers with chitinous cell walls?", opts: ["Protista", "Fungi", "Plantae", "Monera"], ans: 1 },
+      { sec: "Botany", q: "Lichens are symbiotic associations between algae and:", opts: ["Mosses", "Fungi", "Ferns", "Cyanobacteria only"], ans: 1 },
+      { sec: "Botany", q: "Coralloid roots of Cycas have association with:", opts: ["Rhizobium", "N2-fixing cyanobacteria", "Mycorrhiza", "Azotobacter"], ans: 1 },
+      { sec: "Botany", q: "Flagellated male gametes are absent in:", opts: ["Red algae", "Pteridophytes", "Bryophytes", "Fucus"], ans: 0 },
+      { sec: "Botany", q: "Which structure is haploid in Pinus?", opts: ["Endosperm", "Megaspore mother cell", "Nucellus", "Perisperm"], ans: 0 },
+      { sec: "Botany", q: "Gemma cups are found in:", opts: ["Marchantia", "Funaria", "Sphagnum", "Pteris"], ans: 0 },
+      { sec: "Botany", q: "Algin is obtained from:", opts: ["Brown algae", "Red algae", "Green algae", "Blue-green algae"], ans: 0 },
+      { sec: "Botany", q: "Pneumatophores are characteristic of:", opts: ["Mangroves (Rhizophora)", "Xerophytes", "Epiphytes", "Hydrophytes"], ans: 0 },
+      { sec: "Botany", q: "Vexillary aestivation is found in:", opts: ["Solanaceae", "Fabaceae", "Liliaceae", "Brassicaceae"], ans: 1 },
+      { sec: "Botany", q: "Companion cells are closely associated with:", opts: ["Tracheids", "Sieve tube elements", "Vessel elements", "Xylem fibres"], ans: 1 },
+      { sec: "Botany", q: "Casparian strips are present in:", opts: ["Epidermis", "Endodermis", "Pericycle", "Pith"], ans: 1 },
+      { sec: "Botany", q: "Primary CO2 acceptor in C3 cycle is:", opts: ["PEP", "RuBP", "OAA", "PGA"], ans: 1 },
+      { sec: "Botany", q: "Kranz anatomy is observed in:", opts: ["C3 plants", "C4 plants", "CAM plants", "Bryophytes"], ans: 1 },
+      { sec: "Botany", q: "Respiratory quotient (RQ) of carbohydrates is:", opts: ["0.7", "0.9", "1.0", "Infinite"], ans: 2 },
+      { sec: "Botany", q: "Which phytohormone helps overcome apical dominance?", opts: ["Auxin", "Cytokinin", "ABA", "Ethylene"], ans: 1 },
+      { sec: "Botany", q: "Bolting in rosette plants is induced by:", opts: ["Gibberellins", "Auxins", "Cytokinins", "ABA"], ans: 0 },
+      { sec: "Botany", q: "Photolysis of water takes place in:", opts: ["PS I", "PS II", "NADP reductase", "Cytochrome b6f"], ans: 1 },
+      { sec: "Botany", q: "Glycolysis occurs in:", opts: ["Mitochondrial matrix", "Cytoplasm", "Chloroplast stroma", "Cristae"], ans: 1 },
+      { sec: "Botany", q: "Which enzyme is most abundant in the biosphere?", opts: ["Catalase", "RuBisCO", "Hexokinase", "Amylase"], ans: 1 },
+      { sec: "Botany", q: "Bulliform cells are present in:", opts: ["Dicot leaf", "Monocot grass leaf", "Root cortex", "Stem pith"], ans: 1 },
+      { sec: "Botany", q: "Placentation in mustard and Argemone is:", opts: ["Axile", "Parietal", "Free central", "Basal"], ans: 1 },
+      { sec: "Botany", q: "Ethylene is mainly a:", opts: ["Gaseous plant regulator", "Diterpene acid", "Adenine derivative", "Carotenoid"], ans: 0 },
+      { sec: "Botany", q: "Powerhouse of the cell is:", opts: ["Ribosome", "Mitochondria", "Golgi apparatus", "Lysosome"], ans: 1 },
+      { sec: "Botany", q: "Crossing over occurs during:", opts: ["Leptotene", "Zygotene", "Pachytene", "Diplotene"], ans: 2 },
+      { sec: "Botany", q: "Monohybrid F2 phenotypic ratio in Mendel's cross is:", opts: ["1:1", "9:3:3:1", "3:1", "1:2:1"], ans: 2 },
+      { sec: "Botany", q: "DNA replication is:", opts: ["Conservative", "Semiconservative", "Dispersive", "Random"], ans: 1 },
+      { sec: "Botany", q: "RNA polymerase III transcribes:", opts: ["28S rRNA", "5S rRNA, tRNA, snRNA", "mRNA precursor", "18S rRNA"], ans: 1 },
+      { sec: "Botany", q: "Lac operon is an example of:", opts: ["Inducible operon", "Repressible operon", "Constitutive operon", "Bidirectional operon"], ans: 0 },
+      { sec: "Botany", q: "Double fertilization involves syngamy and:", opts: ["Apomixis", "Triple fusion", "Polyembryony", "Parthenocarpy"], ans: 1 },
+      { sec: "Botany", q: "Perisperm is residual:", opts: ["Endosperm", "Nucellus", "Integument", "Chalaza"], ans: 1 },
+      { sec: "Botany", q: "Turner's syndrome has karyotype:", opts: ["44 + XXY", "44 + XO", "44 + XXX", "45 + XY"], ans: 1 },
+      { sec: "Botany", q: "Okazaki fragments are synthesized on:", opts: ["Leading strand", "Lagging strand", "Template RNA", "Palindromic DNA"], ans: 1 },
+      { sec: "Botany", q: "NPP equals:", opts: ["GPP + R", "GPP - R", "R - GPP", "GPP x R"], ans: 1 },
+      { sec: "Botany", q: "In a grazing food chain, primary consumers are:", opts: ["Carnivores", "Herbivores", "Decomposers", "Top predators"], ans: 1 },
+      { sec: "Botany", q: "Which plasmid is commonly used in plant genetic engineering?", opts: ["pBR322", "Ti plasmid of Agrobacterium", "F plasmid", "Lambda phage"], ans: 1 },
+      { sec: "Botany", q: "PCR uses which thermostable DNA polymerase?", opts: ["DNA pol I", "Taq polymerase", "RNA ligase", "Helicase"], ans: 1 },
+      { sec: "Botany", q: "Rivet popper hypothesis was proposed by:", opts: ["Robert May", "Paul Ehrlich", "David Tilman", "Alexander von Humboldt"], ans: 1 },
+
+      // Zoology (46-90)
+      { sec: "Zoology", q: "Choanocytes (collar cells) are characteristic of:", opts: ["Cnidaria", "Porifera", "Ctenophora", "Platyhelminthes"], ans: 1 },
+      { sec: "Zoology", q: "Comb plates for locomotion are present in:", opts: ["Ctenophora", "Annelida", "Mollusca", "Echinodermata"], ans: 0 },
+      { sec: "Zoology", q: "Water vascular system is found in:", opts: ["Arthropoda", "Mollusca", "Echinodermata", "Hemichordata"], ans: 2 },
+      { sec: "Zoology", q: "Open circulatory system is present in:", opts: ["Annelida", "Arthropoda", "Cephalopoda", "Chordata"], ans: 1 },
+      { sec: "Zoology", q: "Which bond links adjacent amino acids in a protein?", opts: ["Glycosidic bond", "Peptide bond", "Phosphodiester bond", "Hydrogen bond"], ans: 1 },
+      { sec: "Zoology", q: "Competitive inhibition of an enzyme is reversed by:", opts: ["Lowering pH", "Increasing substrate concentration", "Denaturing enzyme", "Adding heavy metals"], ans: 1 },
+      { sec: "Zoology", q: "Normal tidal volume in a healthy human is about:", opts: ["500 mL", "1200 mL", "3000 mL", "6000 mL"], ans: 0 },
+      { sec: "Zoology", q: "Oxygen dissociation curve is:", opts: ["Hyperbolic", "Sigmoid", "Linear", "Parabolic"], ans: 1 },
+      { sec: "Zoology", q: "Natural pacemaker of the human heart is:", opts: ["AV node", "SA node", "Bundle of His", "Purkinje fibres"], ans: 1 },
+      { sec: "Zoology", q: "Lub sound of the heart is produced by closure of:", opts: ["Semilunar valves", "AV valves", "Aortic valve", "Pulmonary valve"], ans: 1 },
+      { sec: "Zoology", q: "Universal donor blood group is:", opts: ["AB+", "O-", "A+", "B-"], ans: 1 },
+      { sec: "Zoology", q: "Uricotelic excretion is seen in:", opts: ["Bony fishes", "Birds and reptiles", "Mammals", "Frogs"], ans: 1 },
+      { sec: "Zoology", q: "Ultrafiltration occurs in the:", opts: ["PCT", "Malpighian body", "Loop of Henle", "Collecting duct"], ans: 1 },
+      { sec: "Zoology", q: "Juxtaglomerular cells secrete:", opts: ["Aldosterone", "Renin", "ADH", "ANF"], ans: 1 },
+      { sec: "Zoology", q: "Structural and functional unit of kidney is:", opts: ["Neuron", "Nephron", "Glomerulus", "Alveolus"], ans: 1 },
+      { sec: "Zoology", q: "Contractile protein present in thin filaments is:", opts: ["Myosin", "Actin", "Troponin-T only", "Keratin"], ans: 1 },
+      { sec: "Zoology", q: "Ball and socket joint is present at:", opts: ["Knee", "Shoulder", "Elbow", "Sutures of skull"], ans: 1 },
+      { sec: "Zoology", q: "Resting membrane potential is mainly maintained by:", opts: ["Na+/K+ ATPase pump", "Ca2+ channel", "Cl- pump", "Acetylcholine"], ans: 0 },
+      { sec: "Zoology", q: "Corpus callosum connects:", opts: ["Cerebellum and medulla", "Left and right cerebral hemispheres", "Hypothalamus and pituitary", "Thalamus and pons"], ans: 1 },
+      { sec: "Zoology", q: "Insulin is secreted by:", opts: ["Alpha cells of islets", "Beta cells of islets", "Delta cells", "Adrenal cortex"], ans: 1 },
+      { sec: "Zoology", q: "Hormone responsible for ovulation (LH surge) is:", opts: ["FSH", "LH", "Prolactin", "Oxytocin"], ans: 1 },
+      { sec: "Zoology", q: "Acrosome of sperm contains:", opts: ["Mitochondria", "Hydrolytic enzymes", "Centriole", "DNA"], ans: 1 },
+      { sec: "Zoology", q: "Implantation of blastocyst occurs in:", opts: ["Endometrium", "Myometrium", "Perimetrium", "Ampulla"], ans: 0 },
+      { sec: "Zoology", q: "hCG is secreted by:", opts: ["Corpus luteum", "Placenta", "Pituitary", "Ovary"], ans: 1 },
+      { sec: "Zoology", q: "Copper-T mainly acts by:", opts: ["Preventing ovulation", "Suppressing sperm motility", "Blocking tube", "Inhibiting FSH"], ans: 1 },
+      { sec: "Zoology", q: "Amniocentesis is primarily used to detect:", opts: ["Viral infections", "Chromosomal abnormalities", "Blood pressure", "Thyroid levels"], ans: 1 },
+      { sec: "Zoology", q: "Leydig cells are located in:", opts: ["Seminiferous tubules", "Interstitial spaces of testis", "Epididymis", "Prostate gland"], ans: 1 },
+      { sec: "Zoology", q: "Colostrum is rich in:", opts: ["IgA", "IgE", "IgD", "IgM"], ans: 0 },
+      { sec: "Zoology", q: "Which gland acts as a biological clock?", opts: ["Thyroid", "Pineal gland", "Parathyroid", "Adrenal medulla"], ans: 1 },
+      { sec: "Zoology", q: "Myasthenia gravis is an:", opts: ["Viral disease", "Autoimmune disorder affecting NMJ", "Bacterial infection", "Deficiency disease"], ans: 1 },
+      { sec: "Zoology", q: "Malaria is caused by:", opts: ["Entamoeba", "Plasmodium", "Wuchereria", "Leishmania"], ans: 1 },
+      { sec: "Zoology", q: "HIV primarily attacks:", opts: ["RBCs", "Helper T lymphocytes", "Platelets", "Neutrophils"], ans: 1 },
+      { sec: "Zoology", q: "Opioid drug morphine is obtained from:", opts: ["Cannabis sativa", "Papaver somniferum", "Erythroxylum coca", "Atropa belladonna"], ans: 1 },
+      { sec: "Zoology", q: "Homologous organs indicate:", opts: ["Convergent evolution", "Divergent evolution", "Adaptive radiation", "Genetic drift"], ans: 1 },
+      { sec: "Zoology", q: "Hardy-Weinberg equilibrium assumes:", opts: ["Mutation", "No gene flow or selection", "Small population", "Non-random mating"], ans: 1 },
+      { sec: "Zoology", q: "Statins used to lower blood cholesterol are produced by:", opts: ["Yeast", "Monascus purpureus", "Trichoderma", "Penicillium"], ans: 1 },
+      { sec: "Zoology", q: "Biofertilizer in paddy fields is:", opts: ["Azolla with Anabaena", "Rhizobium", "Frankia", "Bacillus thuringiensis"], ans: 0 },
+      { sec: "Zoology", q: "Cry toxins of Bt are activated in the:", opts: ["Acidic stomach", "Alkaline gut of insects", "Bloodstream", "Soil"], ans: 1 },
+      { sec: "Zoology", q: "ADA deficiency gene therapy uses:", opts: ["Bone marrow lymphocytes", "Neurons", "Hepatocytes", "Osteocytes"], ans: 0 },
+      { sec: "Zoology", q: "ELISA is based on:", opts: ["DNA hybridization", "Antigen-antibody interaction", "PCR amplification", "Gel electrophoresis"], ans: 1 },
+      { sec: "Zoology", q: "Restriction enzymes cut DNA at:", opts: ["Random sites", "Specific palindromic sequences", "Telomeres only", "RNA primers"], ans: 1 },
+      { sec: "Zoology", q: "In gel electrophoresis, DNA fragments move toward:", opts: ["Cathode (-)", "Anode (+)", "Remain stationary", "Top well"], ans: 1 },
+      { sec: "Zoology", q: "First transgenic cow 'Rosie' produced milk rich in:", opts: ["Human insulin", "Human alpha-lactalbumin", "Casein", "Lysozyme"], ans: 1 },
+      { sec: "Zoology", q: "Adaptive radiation of Darwin's finches occurred in:", opts: ["Madagascar", "Galapagos Islands", "Australia", "Andes"], ans: 1 },
+      { sec: "Zoology", q: "Antibiotic penicillin was discovered from:", opts: ["Streptomyces", "Penicillium notatum", "Bacillus", "E. coli"], ans: 1 }
+    ];
+
+    const qContainer = document.getElementById("questionsContainer");
+    const paletteEl = document.getElementById("palette");
+    const timerEl = document.getElementById("timer");
+    const resultBox = document.getElementById("resultBox");
+
+    let timeLeft = TOTAL_SECONDS;
+    let submitted = false;
+    let timerId = null;
+
+    function renderQuestions() {
+      qContainer.innerHTML = "";
+      paletteEl.innerHTML = "";
+      qs.forEach((item, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "q-dot";
+        dot.id = "dot-" + idx;
+        dot.textContent = idx + 1;
+        dot.onclick = () => document.getElementById("q-card-" + idx).scrollIntoView({ behavior: "smooth", block: "center" });
+        paletteEl.appendChild(dot);
+
+        const card = document.createElement("section");
+        card.className = "card";
+        card.id = "q-card-" + idx;
+        const optsHtml = item.opts.map((opt, oIdx) =>
+          '<label class="opt"><input type="radio" name="q' + idx + '" value="' + oIdx + '" onchange="markAnswered(' + idx + ')" /><span><strong>' + String.fromCharCode(65 + oIdx) + '.</strong> ' + opt + '</span></label>'
+        ).join("");
+        card.innerHTML = '<div class="q-title"><span class="q-tag">' + item.sec + '</span> Q' + (idx + 1) + '. ' + item.q + '</div>' + optsHtml;
+        qContainer.appendChild(card);
+      });
+    }
+
+    function markAnswered(idx) {
+      const dot = document.getElementById("dot-" + idx);
+      if (dot) dot.classList.add("done");
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+      const s = String(timeLeft % 60).padStart(2, "0");
+      timerEl.textContent = m + ":" + s;
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      updateTimerDisplay();
+      timerId = setInterval(() => {
+        if (submitted) return;
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          updateTimerDisplay();
+          submitTest();
+        }
+      }, 1000);
+    }
+
+    function submitTest() {
+      if (submitted) return;
+      submitted = true;
+      clearInterval(timerId);
+
+      let score = 0, correct = 0, wrong = 0, skipped = 0, reviewHtml = "";
+      qs.forEach((item, idx) => {
+        const picked = document.querySelector('input[name="q' + idx + '"]:checked');
+        const userAns = picked ? Number(picked.value) : -1;
+        let statusClass = "", statusText = "Unattempted (0)";
+        if (userAns === -1) skipped++;
+        else if (userAns === item.ans) { correct++; score += 4; statusClass = "ok"; statusText = "Correct (+4)"; }
+        else { wrong++; score -= 1; statusClass = "bad"; statusText = "Incorrect (-1)"; }
+
+        const userLabel = userAns === -1 ? "Not attempted" : String.fromCharCode(65 + userAns) + ". " + item.opts[userAns];
+        const correctLabel = String.fromCharCode(65 + item.ans) + ". " + item.opts[item.ans];
+        reviewHtml += '<div class="review-item ' + statusClass + '"><div><strong>Q' + (idx + 1) + '. ' + item.q + '</strong> · <span>' + statusText + '</span></div><div class="muted">Your: ' + userLabel + ' | Correct: <strong>' + correctLabel + '</strong></div></div>';
+      });
+
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : "0.0";
+      const studentName = document.getElementById("studentName").value.trim() || "Student";
+      const batchName = document.getElementById("batchName").value.trim();
+
+      resultBox.style.display = "block";
+      resultBox.innerHTML = '<h2>Result - ' + studentName + (batchName ? ' (' + batchName + ')' : '') + '</h2><div class="stats"><div class="stat"><strong>' + score + ' / ' + (qs.length * 4) + '</strong><span class="muted">Score</span></div><div class="stat"><strong>' + correct + '</strong><span class="muted">Correct</span></div><div class="stat"><strong>' + wrong + '</strong><span class="muted">Wrong</span></div><div class="stat"><strong>' + skipped + '</strong><span class="muted">Skipped</span></div><div class="stat"><strong>' + accuracy + '%</strong><span class="muted">Accuracy</span></div></div><h3>Answer Key</h3>' + reviewHtml;
+
+      document.querySelectorAll('input[type="radio"]').forEach((el) => { el.disabled = true; });
+      document.getElementById("submitBtn").disabled = true;
+      resultBox.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetTest() {
+      submitted = false;
+      timeLeft = TOTAL_SECONDS;
+      resultBox.style.display = "none";
+      resultBox.innerHTML = "";
+      document.getElementById("submitBtn").disabled = false;
+      renderQuestions();
+      startTimer();
+    }
+
+    renderQuestions();
+    startTimer();
+  </script>
+</body>
+</html>
